@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif}
+header{padding:24px 18px;text-align:center;background:#101a35}
+.logo{font-size:32px;font-weight:bold;color:#55d9ff}
+header p{color:#aabbd5}
+main{max-width:650px;margin:auto;padding:18px}
+#chat{height:58vh;overflow-y:auto;padding:12px}
+.msg{padding:13px 16px;border-radius:16px;margin:12px 0;line-height:1.5;white-space:pre-wrap}
+.bot{background:#172747;margin-right:35px}
+.user{background:#075e91;margin-left:35px}
+form{display:flex;gap:8px;position:sticky;bottom:0;background:#080d20;padding:10px 0}
+input{min-width:0;flex:1;padding:15px;border:1px solid #345078;border-radius:14px;background:#14213d;color:white;font-size:16px}
+button{border:0;border-radius:14px;background:#16bce9;color:#061326;padding:14px;font-weight:bold}
+footer{text-align:center;color:#7186a5;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NOVA AI</div>
+<p>Ton intelligence artificielle personnelle</p>
+</header>
+<main>
+<div id="chat">
+<div class="msg bot">Bonjour ! 👋 Je suis NOVA AI. Comment puis-je t'aider aujourd'hui ?</div>
+</div>
+<form id="form">
+<input id="question" placeholder="Écris ton message..." autocomplete="off">
+<button type="submit">Envoyer</button>
+</form>
+<footer>NOVA AI • Version 1.0</footer>
+</main>
+<script>
+const chat=document.getElementById("chat");
+const form=document.getElementById("form");
+const input=document.getElementById("question");
+
+function message(text,type){
+const div=document.createElement("div");
+div.className="msg "+type;
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const q=input.value.trim();
+if(!q)return;
+message(q,"user");
+input.value="";
+let answer="Je suis NOVA AI ! Pour le moment, mon intelligence est en construction. Je pourrai bientôt répondre à beaucoup plus de questions. 😊";
+const lower=q.toLowerCase();
+if(lower.includes("bonjour")||lower.includes("salut")) answer="Bonjour ! 😊 Ravi de discuter avec toi. Que veux-tu faire aujourd'hui ?";
+else if(lower.includes("ton nom")) answer="Je m'appelle NOVA AI, ton assistant personnel ! ✨";
+else if(lower.includes("qui es-tu")||lower.includes("qui est tu")) answer="Je suis NOVA AI, une intelligence artificielle en cours de construction.";
+else if(lower.includes("merci")) answer="Avec plaisir ! ❤️";
+setTimeout(()=>message(answer,"bot"),400);
+});
+</script>
+</body>
+</html>
